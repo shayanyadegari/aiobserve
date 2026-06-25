@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiobserve"
+version = "0.1.0"
+description = "Tiny, self-hosted observability for your AI/LLM usage — track tokens, cost and latency across OpenAI, Anthropic and Gemini."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Your Name" }]
+keywords = ["llm", "openai", "anthropic", "gemini", "observability", "tokens", "cost", "tracing"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries",
+]
+# The core is intentionally dependency-free (standard library only).
+dependencies = []
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.30", "pandas>=2.0"]
+dev = ["pytest>=7"]
+# These are the provider SDKs your own app uses; aiobserve doesn't need them at
+# runtime, they're listed here only as convenience extras for the examples.
+openai = ["openai>=1.0"]
+anthropic = ["anthropic>=0.30"]
+google = ["google-genai>=0.3"]
+
+[project.scripts]
+aiobserve = "aiobserve.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/your-username/aiobserve"
+Issues = "https://github.com/your-username/aiobserve/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+aiobserve = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
